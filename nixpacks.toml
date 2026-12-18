@@ -1,0 +1,4 @@
+# Configuración de build para Nixpacks (Dokploy).
+# Next.js 16 requiere Node.js >= 20.9; Nixpacks usa Node 18 por defecto.
+[variables]
+NIXPACKS_NODE_VERSION = "22"
