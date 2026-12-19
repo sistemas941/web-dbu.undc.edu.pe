@@ -68,7 +68,7 @@ export function SectionHead({
   action?: ReactNode;
 }) {
   return (
-    <div className="section-head">
+    <div className="section-head" data-reveal>
       <div className="section-head-text">
         <p className="eyebrow">{eyebrow}</p>
         <h2 className="h2">{title}</h2>
@@ -95,9 +95,13 @@ export function StatusBadge({ open }: { open: boolean }) {
 export function Dots({
   tone,
   style,
+  className,
 }: {
   tone: "w" | "k";
   style: React.CSSProperties;
+  className?: string;
 }) {
-  return <div className={`dots dots-${tone}`} aria-hidden="true" style={style} />;
+  return (
+    <div className={`dots dots-${tone}${className ? ` ${className}` : ""}`} aria-hidden="true" style={style} />
+  );
 }

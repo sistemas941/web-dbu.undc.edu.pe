@@ -1,11 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { ViewTransition, addTransitionType, startTransition, useState } from "react";
 import { eventFilters, events, type EventCategory } from "@/data/home";
 import { services } from "@/data/services";
 import { SectionHead, ServiceBadge } from "./ui";
 import { Icon } from "./Icon";
+
+// Solo el cambio de filtro anima las tarjetas; otras transiciones (navegación) no las tocan.
+const FILTER = "filtro-eventos";
+const onFilter = { [FILTER]: "card-in", default: "none" };
+const offFilter = { [FILTER]: "card-out", default: "none" };
+const moveFilter = { [FILTER]: "card-move", default: "none" };
 
 export function EventsSection() {
   const [filter, setFilter] = useState<EventCategory | "todos">("todos");
@@ -26,39 +32,46 @@ export function EventsSection() {
               type="button"
               className="filter"
               aria-pressed={filter === f.key}
-              onClick={() => setFilter(f.key)}
+              onClick={() =>
+                startTransition(() => {
+                  addTransitionType(FILTER);
+                  setFilter(f.key);
+                })
+              }
             >
               {f.label}
             </button>
           ))}
         </div>
 
-        <div className="event-grid" aria-live="polite">
+        <div className="event-grid" aria-live="polite" data-reveal="stagger">
           {visible.map((e) => {
             const s = services.find((x) => x.slug === e.service)!;
             return (
-              <article key={e.title} className="card lift event">
-                <div className="event-head" style={{ background: s.theme.tint }}>
-                  <div className="event-date" style={{ color: s.theme.accent }}>
-                    <span className="event-day">{e.day}</span>
-                    <span className="event-month">{e.month}</span>
+              <ViewTransition key={e.title} enter={onFilter} exit={offFilter} update={moveFilter} default="none">
+                <article className="card lift event">
+                  <div className="event-head" style={{ background: s.theme.tint }}>
+                    <div className="event-date" style={{ color: s.theme.accent }}>
+                      <span className="event-day">{e.day}</span>
+                      <span className="event-month">{e.month}</span>
+                    </div>
+                    <ServiceBadge name={s.name} color={s.theme.brand} outline={false} />
                   </div>
-                  <ServiceBadge name={s.name} color={s.theme.brand} outline={false} />
-                </div>
-                <div className="event-body">
-                  <h3>{e.title}</h3>
-                  <p className="event-place">
-                    <Icon name="pin" />
-                    <span>{e.place}</span>
-                  </p>
-                  <div className="push-bottom">
-                    <Link href={`/${s.slug}#entradas`} className="text-link" style={{ color: s.theme.accent }}>
-                      Ver más
-                      <Icon name="arrowRight" />
-                    </Link>
+                  <div className="event-body">
+                    <h3>{e.title}</h3>
+                    <p className="event-place">
+                      <Icon name="pin" />
+                      <span>{e.place}</span>
+                    </p>
+                    <div className="push-bottom">
+                      <Link href={`/${s.slug}#entradas`} className="text-link" style={{ color: s.theme.accent }}>
+                        Ver más
+                        <Icon name="arrowRight" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </ViewTransition>
             );
           })}
           {visible.length === 0 && <p className="empty-note">No hay eventos de este servicio por ahora.</p>}

@@ -93,7 +93,7 @@ export default function HomePage() {
             title="Ocho servicios para acompañarte"
             lead="Cada servicio tiene su propio espacio con novedades, horarios y trámites. Elige uno para conocerlo."
           />
-          <div className="service-grid">
+          <div className="service-grid" data-reveal="stagger">
             {services.map((s) => (
               <ServiceCard key={s.slug} service={s} />
             ))}
@@ -112,7 +112,7 @@ export default function HomePage() {
             lead="Inscripciones, becas y programas de apoyo de la DBU y sus servicios."
             action={<TextLink href="#convocatorias">Ver todas las convocatorias</TextLink>}
           />
-          <div className="call-list">
+          <div className="call-list" data-reveal="stagger">
             {calls.map((c) => {
               const s = getService(c.service)!;
               const open = c.status === "abierta";
@@ -154,7 +154,7 @@ export default function HomePage() {
       {/* Nosotros + información para estudiantes */}
       <section aria-label="Nosotros e información">
         <div className="container">
-          <div id="nosotros" className="card about pad-sm">
+          <div id="nosotros" className="card about pad-sm" data-reveal>
             <div className="about-head">
               <p className="eyebrow">Quiénes somos</p>
               <h2 className="h2">La Dirección de Bienestar Universitario</h2>
@@ -178,7 +178,7 @@ export default function HomePage() {
 
           <div id="estudiantes">
             <SectionHead eyebrow="Para estudiantes" title="Información que te sirve" />
-            <div className="info-grid">
+            <div className="info-grid" data-reveal="stagger">
               {studentInfo.map((i) => (
                 <article key={i.title} className="info-card" style={{ background: i.bg }}>
                   <span className="info-card-icon">

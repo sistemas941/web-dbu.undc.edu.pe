@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Service } from "@/data/types";
 import { Dots } from "./ui";
 import { Icon } from "./Icon";
@@ -10,7 +11,10 @@ export function ServiceCard({ service }: { service: Service }) {
     <Link href={`/${service.slug}`} className="card lift service-card">
       <div className="service-card-media" style={{ background: theme.brand }}>
         <Dots tone={theme.dots} style={{ top: 10, right: 14, width: 84, height: 28 }} />
-        <Image src={service.cardImage.src} alt="" width={service.cardImage.width} height={service.cardImage.height} />
+        {/* Mismo name que el logo de la portada del servicio: al navegar, el logo «viaja» de uno a otro. */}
+        <ViewTransition name={`logo-${service.slug}`} share="morph" default="none">
+          <Image src={service.cardImage.src} alt="" width={service.cardImage.width} height={service.cardImage.height} />
+        </ViewTransition>
       </div>
       <div className="service-card-body">
         <h3>{service.name}</h3>

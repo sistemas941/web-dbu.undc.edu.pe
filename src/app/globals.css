@@ -120,18 +120,20 @@ button:focus-visible {
 }
 
 /* Puntos decorativos ------------------------------------------------------ */
+/* Blanco translúcido sobre el color de fondo: se ven como un tono más pálido del mismo
+   fondo y no compiten con el logo blanco. Los fondos claros (dots-k) llevan algo más de
+   opacidad para que el punto se siga notando. */
 .dots {
+  --dot-r: 2.6px;
+  --dot-c: rgba(255, 255, 255, 0.22);
   position: absolute;
   pointer-events: none;
   background-size: 28px 28px;
-}
-
-.dots-w {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.6) 2.6px, transparent 3.2px);
+  background-image: radial-gradient(circle, var(--dot-c) var(--dot-r), transparent calc(var(--dot-r) + 0.6px));
 }
 
 .dots-k {
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.16) 2.6px, transparent 3.2px);
+  --dot-c: rgba(255, 255, 255, 0.4);
 }
 
 /* Botones y enlaces -------------------------------------------------------- */
@@ -148,7 +150,19 @@ button:focus-visible {
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
 }
 
 .btn-primary {
@@ -262,11 +276,12 @@ button:focus-visible {
 }
 
 .lift {
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.25s var(--ease-out);
 }
 
 .lift:hover {
   box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
 }
 
 /* Encabezados de sección ---------------------------------------------------- */
@@ -800,6 +815,11 @@ button:focus-visible {
   max-width: 280px;
   height: auto;
   display: block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.service-card:hover .service-card-media img {
+  transform: scale(1.04);
 }
 
 .service-card-body {
@@ -1836,6 +1856,29 @@ button:focus-visible {
     border-radius: 32px;
   }
 
+  .svc-hero-art img {
+    width: 80%;
+  }
+
+  /* Puntos más pequeños y pegados a las esquinas para no tapar el logo */
+  .svc-hero-art .dots {
+    width: 42px !important;
+    height: 28px !important;
+    background-size: 14px 14px;
+    --dot-r: 1.6px;
+  }
+
+  .svc-hero-art .svc-dots-a {
+    top: 10px !important;
+    left: 10px !important;
+  }
+
+  .svc-hero-art .svc-dots-b {
+    bottom: 10px !important;
+    right: 10px !important;
+    width: 56px !important;
+  }
+
   .band {
     border-radius: 32px;
   }
@@ -1858,6 +1901,157 @@ button:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dots-drift {
+  to {
+    translate: 6px -6px;
+  }
+}
+
+/* Portadas: entrada escalonada al cargar la página */
+.hero-main > :not(.dots),
+.hero-side > *,
+.svc-hero-card > *,
+.svc-hero-art {
+  animation: rise-in 0.7s var(--ease-out) backwards;
+}
+
+.hero-main > :nth-child(3),
+.svc-hero-card > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.hero-main > :nth-child(4),
+.svc-hero-card > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.hero-main > :nth-child(5),
+.svc-hero-card > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.hero-side > :nth-child(1),
+.svc-hero-card > :nth-child(n + 5) {
+  animation-delay: 0.3s;
+}
+
+.hero-side > :nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.svc-hero-art {
+  animation-name: fade-in;
+}
+
+/* Puntos decorativos de las portadas: leve vaivén continuo */
+.hero-main .dots,
+.svc-hero-art .dots,
+.help .dots {
+  animation: dots-drift 6s ease-in-out infinite alternate;
+}
+
+/* Entradas al hacer scroll (RevealObserver). Solo se oculta el contenido si hay JavaScript
+   y el usuario no pidió reducir el movimiento; así nunca queda contenido invisible. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-reveal="stagger"]):not([data-revealed]),
+  [data-reveal="stagger"]:not([data-revealed]) > * {
+    opacity: 0;
+  }
+}
+
+[data-revealed]:not([data-reveal="stagger"]),
+[data-revealed][data-reveal="stagger"] > * {
+  animation: rise-in 0.7s var(--ease-out) backwards;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(4) {
+  animation-delay: 0.21s;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(5) {
+  animation-delay: 0.28s;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(6) {
+  animation-delay: 0.35s;
+}
+
+[data-revealed][data-reveal="stagger"] > :nth-child(n + 7) {
+  animation-delay: 0.42s;
+}
+
+/* View transitions de React (<ViewTransition>): al navegar la página hace un fundido
+   (animación por defecto del navegador) y, además, el logo del servicio y el filtro de
+   eventos tienen las suyas. No capturar clics durante la animación. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* El logo del servicio viaja de la tarjeta del inicio a la portada del servicio */
+::view-transition-group(.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* Filtro de eventos: las tarjetas entran, salen y se reacomodan */
+::view-transition-new(.card-in) {
+  animation: 0.3s var(--ease-out) 0.1s both card-pop;
+}
+
+::view-transition-old(.card-out) {
+  animation: 0.18s ease-in both card-pop reverse;
+}
+
+::view-transition-group(.card-move) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1877,5 +2071,36 @@ button:focus-visible {
 
   .service-card:hover .round-arrow {
     transform: none;
+  }
+
+  /* Sin entradas, vaivenes ni desplazamientos */
+  .hero-main > *,
+  .hero-side > *,
+  .svc-hero-card > *,
+  .svc-hero-art,
+  .dots,
+  [data-revealed],
+  [data-revealed] > * {
+    animation: none !important;
+  }
+
+  .lift:hover,
+  .btn:active,
+  .btn:hover svg,
+  .service-card:hover .service-card-media img {
+    transform: none;
+  }
+
+  .btn svg,
+  .service-card-media img {
+    transition: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
