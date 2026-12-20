@@ -46,6 +46,28 @@ export const icons = {
   ],
   utensils: [{ t: "path", a: { d: "M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 2.5-3 6s1 4 3 4v8" } }],
   download: [{ t: "path", a: { d: "M12 4v11M7 10l5 5 5-5M5 20h14" } }],
+  briefcase: [
+    { t: "rect", a: { x: "3", y: "7", width: "18", height: "13", rx: "2" } },
+    { t: "path", a: { d: "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" } },
+  ],
+  book: [
+    { t: "path", a: { d: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" } },
+    { t: "path", a: { d: "M4 19V5M8 7h7" } },
+  ],
+  file: [
+    { t: "path", a: { d: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" } },
+    { t: "path", a: { d: "M14 3v5h5M9 13h6M9 17h6" } },
+  ],
+  check: [{ t: "path", a: { d: "M20 6 9 17l-5-5" } }],
+  megaphone: [
+    { t: "path", a: { d: "M3 10v4h4l6 4V6L7 10z" } },
+    { t: "path", a: { d: "M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" } },
+  ],
+  monitor: [
+    { t: "rect", a: { x: "3", y: "4", width: "18", height: "12", rx: "2" } },
+    { t: "path", a: { d: "M8 20h8M12 16v4" } },
+  ],
+  sun: [{ t: "path", a: { d: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" } }],
 } satisfies Record<string, IconNode[]>;
 
 export type IconName = keyof typeof icons;

@@ -1175,6 +1175,10 @@ button:focus-visible {
 
 .url-pill {
   color: var(--ink-soft);
+  /* Las direcciones largas (subpáginas) se parten en vez de desbordar en celular */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .svc-hero {
@@ -1277,6 +1281,7 @@ button:focus-visible {
   font-size: 15px;
   line-height: 1.5;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .subnav {
@@ -1665,6 +1670,912 @@ button:focus-visible {
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
+}
+
+/* ==========================================================================
+   Unidad de Seguimiento al Graduado
+   ========================================================================== */
+.gr-subnav {
+  margin-top: 24px;
+  border-radius: var(--radius-pill);
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: space-between;
+}
+
+.gr-subnav-link {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.gr-subnav-link:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+.gr-subnav-link[aria-current="page"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* Portada de las subpáginas de sección */
+.gr-subhero {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: var(--radius-xl);
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.gr-subhero > *:not(.dots) {
+  position: relative;
+}
+
+.gr-subhero-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.gr-subhero-eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gr-subhero h1 {
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.gr-subhero-text {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 620px;
+}
+
+.gr-sub-fallback {
+  min-height: 100vh;
+}
+
+/* Iconos en cuadros suaves del color del servicio */
+.gr-icon-lg,
+.gr-icon-md,
+.gr-icon-sm {
+  background: var(--tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.gr-icon-lg {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+}
+
+.gr-icon-md {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.gr-icon-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+/* Todo lo que la oficina ofrece */
+.gr-offer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.gr-offer {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gr-offer:hover {
+  color: var(--ink);
+}
+
+.gr-offer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gr-round-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out);
+}
+
+.gr-offer:hover .gr-round-arrow {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.gr-offer h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-offer p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Bolsa de trabajo */
+.gr-panel {
+  background: var(--tint);
+  border-radius: var(--radius-xl);
+  padding: 56px;
+}
+
+.gr-jobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gr-jobs-main,
+.gr-jobs-cas {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gr-jobs-main {
+  flex: 1 1 560px;
+}
+
+.gr-jobs-cas {
+  flex: 1 1 340px;
+}
+
+.gr-jobs h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-jobs p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.gr-list-title {
+  margin-top: 12px;
+}
+
+/* Listas con icono, texto y acción (guías, reportes, encuestas) */
+.gr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gr-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gr-list-lg li {
+  padding: 16px 0;
+}
+
+.gr-list-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gr-list-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.gr-list-lg .gr-list-name {
+  font-size: 16px;
+}
+
+.gr-list-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.gr-pill-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+
+.gr-pill-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Espacios para fotos y logos */
+.gr-slot {
+  background: var(--tint);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  aspect-ratio: 16 / 9;
+}
+
+/* Eventos */
+.gr-feature {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.gr-feature-photos {
+  flex: 1 1 560px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+
+.gr-feature-photos .gr-slot {
+  border-radius: 18px;
+  aspect-ratio: 4 / 3;
+}
+
+.gr-feature-photos .gr-slot-main {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.gr-feature-body {
+  flex: 1 1 380px;
+  padding: 32px 40px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.gr-meta-row {
+  align-items: center;
+}
+
+.gr-feature-body h3 {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.gr-feature-body p,
+.gr-event p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.gr-event-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.gr-event {
+  flex: 1 1 320px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gr-event-body {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gr-event h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-event-link {
+  padding-top: 4px;
+}
+
+/* Talleres y cursos */
+.gr-workshop-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.gr-workshop {
+  flex: 1 1 260px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gr-slot-flyer {
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+}
+
+.gr-workshop-body {
+  padding: 20px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-workshop h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-workshop p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Egresados destacados */
+.gr-alumni-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.gr-alumnus {
+  flex: 1 1 520px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Foto «apoyada» sobre la tarjeta: sombra en capas (contacto + caída suave) */
+.gr-portrait {
+  --photo-shadow: 0 1px 2px rgba(23, 33, 52, 0.08), 0 6px 14px -4px rgba(23, 33, 52, 0.18),
+    0 18px 32px -12px rgba(23, 33, 52, 0.22);
+  --photo-shadow-up: 0 2px 4px rgba(23, 33, 52, 0.08), 0 12px 22px -6px rgba(23, 33, 52, 0.22),
+    0 30px 48px -16px rgba(23, 33, 52, 0.3);
+  position: relative;
+  width: 200px;
+  flex: none;
+  align-self: stretch;
+  min-height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint);
+  box-shadow: var(--photo-shadow);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.gr-portrait img {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* Al pasar el mouse: la foto se levanta un poco y se acerca */
+@media (hover: hover) {
+  .gr-alumnus:hover .gr-portrait {
+    transform: translateY(-6px) rotate(-1.5deg);
+    box-shadow: var(--photo-shadow-up);
+  }
+
+  .gr-alumnus:hover .gr-portrait img {
+    transform: scale(1.05);
+  }
+}
+
+/* Al entrar en pantalla: la foto «cae» sobre la tarjeta y se acomoda */
+@keyframes photo-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-4deg) scale(1.04);
+    box-shadow: var(--photo-shadow-up);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    box-shadow: var(--photo-shadow);
+  }
+}
+
+.gr-alumni-grid[data-revealed] .gr-portrait {
+  animation: photo-settle 0.8s var(--ease-out) 0.2s backwards;
+}
+
+.gr-alumni-grid[data-revealed] > :nth-child(2) .gr-portrait {
+  animation-delay: 0.32s;
+}
+
+.gr-alumnus-body {
+  flex: 1 1 260px;
+  padding: 16px 16px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gr-alumnus h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.gr-alumnus-role {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.gr-alumnus-role svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.gr-alumnus-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Empresas aliadas */
+.gr-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.gr-partner {
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-logo {
+  height: 112px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gr-logo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.45s var(--ease-out);
+}
+
+/* Al pasar el mouse: la tarjeta se eleva y el logo se agranda un poco */
+.gr-partner {
+  transition: box-shadow 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .gr-partner:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .gr-partner:hover .gr-logo img {
+    transform: scale(1.07);
+  }
+}
+
+/* Al entrar en pantalla: cada logo aparece con un pequeño «pop», uno tras otro */
+@keyframes logo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.gr-partner-grid[data-revealed] .gr-logo img {
+  animation: logo-pop 0.6s var(--ease-out) backwards;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.08s);
+}
+
+.gr-partner-grid[data-revealed] > :nth-child(2) {
+  --i: 1;
+}
+
+.gr-partner-grid[data-revealed] > :nth-child(3) {
+  --i: 2;
+}
+
+.gr-partner-grid[data-revealed] > :nth-child(4) {
+  --i: 3;
+}
+
+.gr-partner-grid[data-revealed] > :nth-child(n + 5) {
+  --i: 4;
+}
+
+.gr-partner span {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  padding: 0 4px 4px;
+}
+
+.gr-cta {
+  margin-top: 24px;
+  background: var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #fff;
+}
+
+.gr-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 420px;
+}
+
+.gr-cta h3 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.gr-cta p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.gr-cta-btn {
+  background: #fff;
+  color: var(--ink);
+}
+
+.gr-cta-btn:hover {
+  color: var(--ink);
+  background: #f2f5fb;
+}
+
+/* Reportes y encuestas */
+.gr-listcard {
+  flex: 1 1 480px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gr-listcard h2 {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Contacto por escuelas */
+.gr-school-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.gr-school {
+  flex: 1 1 340px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-school-pre {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.gr-school h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-school p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1040px) {
+  /* Menú de secciones deslizable en una sola fila */
+  .gr-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+
+  .gr-subnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gr-subnav-link {
+    flex: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gr-subnav {
+    border-radius: 20px;
+  }
+
+  .gr-subhero {
+    border-radius: 32px;
+    gap: 10px;
+  }
+
+  .gr-subhero-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .gr-subhero h1 {
+    font-size: 34px;
+  }
+
+  .gr-subhero-text {
+    font-size: 16px;
+  }
+
+  .gr-subhero .gr-subhero-dots {
+    top: 12px !important;
+    right: 12px !important;
+    width: 56px !important;
+    height: 42px !important;
+    background-size: 14px 14px;
+    --dot-r: 1.6px;
+  }
+
+  .gr-subnav-link {
+    font-size: 14px;
+    padding: 0 14px;
+  }
+
+  /* Tarjetas de secciones: compactas, en dos columnas (diseño de celular) */
+  .gr-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gr-offer {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 20px;
+  }
+
+  .gr-offer .gr-icon-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .gr-offer .gr-icon-lg svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .gr-offer h3 {
+    font-size: 15px;
+  }
+
+  .gr-round-arrow,
+  .gr-offer p {
+    display: none;
+  }
+
+  .gr-panel.pad-sm {
+    border-radius: 32px;
+    padding: 24px 16px !important;
+  }
+
+  .gr-jobs-main,
+  .gr-jobs-cas,
+  .gr-listcard.pad-sm {
+    padding: 20px !important;
+    border-radius: 20px;
+  }
+
+  .gr-jobs h3 {
+    font-size: 19px;
+  }
+
+  .gr-jobs .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .gr-feature-body {
+    padding: 20px 20px 24px;
+  }
+
+  .gr-feature-body h3 {
+    font-size: 22px;
+  }
+
+  .gr-portrait {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gr-alumnus-body {
+    padding: 4px 8px 12px;
+  }
+
+  .gr-alumnus h3 {
+    font-size: 21px;
+  }
+
+  .gr-partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gr-logo {
+    height: 88px;
+  }
+
+  /* Con un número impar de socios, el último ocupa todo el ancho */
+  .gr-partner:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .gr-cta {
+    padding: 24px;
+  }
+
+  .gr-cta h3 {
+    font-size: 22px;
+  }
+
+  .gr-cta p {
+    font-size: 16px;
+  }
+
+  .gr-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gr-listcard h2 {
+    font-size: 24px;
+  }
+
+  .gr-list li {
+    gap: 12px;
+  }
+
+  .gr-list-lg .gr-list-name {
+    font-size: 15px;
+  }
+
+  .gr-pill-link {
+    padding: 0 14px;
+  }
+
+  .gr-school {
+    padding: 22px;
+  }
 }
 
 /* ==========================================================================
@@ -2087,12 +2998,28 @@ button:focus-visible {
   .lift:hover,
   .btn:active,
   .btn:hover svg,
-  .service-card:hover .service-card-media img {
+  .service-card:hover .service-card-media img,
+  .gr-alumnus:hover .gr-portrait,
+  .gr-alumnus:hover .gr-portrait img,
+  .gr-partner:hover,
+  .gr-partner:hover .gr-logo img {
     transform: none;
   }
 
   .btn svg,
-  .service-card-media img {
+  .service-card-media img,
+  .gr-portrait,
+  .gr-portrait img {
+    transition: none;
+  }
+
+  .gr-alumni-grid[data-revealed] .gr-portrait,
+  .gr-partner-grid[data-revealed] .gr-logo img {
+    animation: none !important;
+  }
+
+  .gr-partner,
+  .gr-logo img {
     transition: none;
   }
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ViewTransition, addTransitionType, startTransition, useState } from "react";
 import { eventFilters, events, type EventCategory } from "@/data/home";
 import { services } from "@/data/services";
-import { SectionHead, ServiceBadge } from "./ui";
+import { revealStagger, SectionHead, ServiceBadge } from "./ui";
 import { Icon } from "./Icon";
 
 // Solo el cambio de filtro anima las tarjetas; otras transiciones (navegación) no las tocan.
@@ -44,7 +44,7 @@ export function EventsSection() {
           ))}
         </div>
 
-        <div className="event-grid" aria-live="polite" data-reveal="stagger">
+        <div className="event-grid" aria-live="polite" {...revealStagger}>
           {visible.map((e) => {
             const s = services.find((x) => x.slug === e.service)!;
             return (

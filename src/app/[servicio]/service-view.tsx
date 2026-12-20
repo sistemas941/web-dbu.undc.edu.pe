@@ -4,7 +4,7 @@ import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
 import { Icon } from "@/components/Icon";
-import { Button, Dots, SectionHead, TextLink } from "@/components/ui";
+import { Button, Dots, reveal, revealStagger, SectionHead, TextLink } from "@/components/ui";
 import { getService, services } from "@/data/services";
 
 /**
@@ -113,7 +113,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
       <section id="ofrecemos" aria-label="Qué ofrecemos">
         <div className="container">
           <SectionHead eyebrow={s.offer.eyebrow} title={s.offer.title} lead={s.offer.lead} />
-          <div className="offer-grid" data-reveal="stagger">
+          <div className="offer-grid" {...revealStagger}>
             {s.offer.items.map((o) => (
               <article key={o.title} className="card offer">
                 <span className="offer-icon">
@@ -126,7 +126,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
           </div>
 
           {s.meals && (
-            <div className="meals-wrap" data-reveal="stagger">
+            <div className="meals-wrap" {...revealStagger}>
               <div className="meals">
                 <h3 className="sub-title">{s.meals.title}</h3>
                 <div className="meal-list">
@@ -153,7 +153,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
           )}
 
           {s.disciplines && (
-            <div className="card disciplines" data-reveal>
+            <div className="card disciplines" {...reveal}>
               <h3 className="sub-title">{s.disciplines.title}</h3>
               <div className="chip-row">
                 {s.disciplines.items.map((d) => (
@@ -172,7 +172,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
       {/* Franja destacada */}
       <section aria-label={s.band.title}>
         <div className="container">
-          <div className="band pad-sm" data-reveal>
+          <div className="band pad-sm" {...reveal}>
             <div className="band-text">
               <h2>{s.band.title}</h2>
               {s.band.paragraphs.map((p) => (
@@ -210,7 +210,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
             lead={s.entries.lead}
             action={<TextLink href="#entradas">Ver todas las entradas</TextLink>}
           />
-          <div className="entry-grid" data-reveal="stagger">
+          <div className="entry-grid" {...revealStagger}>
             {s.entries.items.map((e) => (
               <article key={e.title} className="card lift entry">
                 <div className="entry-meta">
@@ -236,7 +236,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
       {/* Documentos y contacto */}
       <section aria-label="Documentos y contacto">
         <div className="container">
-          <div className="docs-row" data-reveal="stagger">
+          <div className="docs-row" {...revealStagger}>
             <div id="documentos" className="card docs pad-sm">
               <h2>{s.documents.title}</h2>
               <ul>
@@ -279,7 +279,7 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
 
       {/* Otros servicios */}
       <section aria-label="Otros servicios">
-        <div className="container" data-reveal>
+        <div className="container" {...reveal}>
           <h2 className="other-title">Otros servicios de la DBU</h2>
           <div className="chip-row">
             {others.map((o) => (

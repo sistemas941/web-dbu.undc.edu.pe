@@ -4,9 +4,10 @@ import { getService, services } from "@/data/services";
 import { ServiceView } from "./service-view";
 import { ServiceSkeleton } from "./service-skeleton";
 
-// Prerenderiza las ocho páginas de servicio. Cualquier otra ruta muestra la página 404 (notFound en ServiceView).
+// Prerenderiza las páginas de servicio. Cualquier otra ruta muestra la página 404 (notFound en ServiceView).
+// Seguimiento al Graduado tiene su propia ruta estática (src/app/seguimiento-al-graduado).
 export function generateStaticParams() {
-  return services.map((s) => ({ servicio: s.slug }));
+  return services.filter((s) => s.slug !== "seguimiento-al-graduado").map((s) => ({ servicio: s.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/[servicio]">): Promise<Metadata> {

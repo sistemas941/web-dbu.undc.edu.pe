@@ -56,6 +56,17 @@ export function TextLink({ href, children, color }: { href: string; children: Re
   );
 }
 
+/**
+ * Props para los bloques que se animan al entrar en pantalla (ver RevealObserver).
+ * RevealObserver les añade `data-revealed` fuera de React, a veces antes de que React hidrate
+ * ese bloque; `suppressHydrationWarning` evita el aviso de atributos distintos. React deja el
+ * atributo tal cual, que es justo lo que queremos.
+ * - `reveal`: el bloque entra solo.
+ * - `revealStagger`: sus hijos entran uno tras otro.
+ */
+export const reveal = { "data-reveal": "", suppressHydrationWarning: true } as const;
+export const revealStagger = { "data-reveal": "stagger", suppressHydrationWarning: true } as const;
+
 export function SectionHead({
   eyebrow,
   title,
@@ -68,7 +79,7 @@ export function SectionHead({
   action?: ReactNode;
 }) {
   return (
-    <div className="section-head" data-reveal>
+    <div className="section-head" {...reveal}>
       <div className="section-head-text">
         <p className="eyebrow">{eyebrow}</p>
         <h2 className="h2">{title}</h2>
