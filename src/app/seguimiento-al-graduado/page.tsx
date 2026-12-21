@@ -19,7 +19,6 @@ import {
   graduado as s,
   JobsHook,
   PartnersBlock,
-  SchoolsHook,
   WorkshopsHook,
 } from "./sections";
 
@@ -176,8 +175,6 @@ export default function SeguimientoGraduadoPage() {
       <AlumniBlock />
       <div className="gap-112" />
       <PartnersBlock />
-      <div className="gap-112" />
-      <SchoolsHook />
       <div className="gap-96" />
 
       {/* Otros servicios */}

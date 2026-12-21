@@ -210,26 +210,6 @@ export const services: Service[] = [
               }
             }
           ]
-        },
-        {
-          "title": "Reporte anual",
-          "text": "Datos de egresados, bachilleres y titulados de cada año.",
-          "icon": [
-            {
-              "t": "circle",
-              "a": {
-                "cx": "12",
-                "cy": "12",
-                "r": "9"
-              }
-            },
-            {
-              "t": "path",
-              "a": {
-                "d": "M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
-              }
-            }
-          ]
         }
       ]
     },
@@ -298,23 +278,7 @@ export const services: Service[] = [
             }
           ]
         },
-        {
-          "name": "Reporte anual de egresados, bachilleres y titulados",
-          "icon": [
-            {
-              "t": "path",
-              "a": {
-                "d": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
-              }
-            },
-            {
-              "t": "path",
-              "a": {
-                "d": "M14 3v5h5M9 13h6M9 17h6"
-              }
-            }
-          ]
-        },
+        
         {
           "name": "Encuesta para empleadores",
           "icon": [

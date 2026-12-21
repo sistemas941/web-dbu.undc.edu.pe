@@ -42,21 +42,24 @@ export const sections: Section[] = [
     text: "Ofertas de la bolsa del Ministerio de Trabajo, video tutoriales, servicios del MTPE y convocatorias CAS de la UNDC.",
     slug: "bolsa-de-trabajo",
   },
-  {
-    id: "reportes",
-    label: "Reportes",
-    icon: "file",
-    text: "Reportes de egresados, bachilleres y titulados de la universidad.",
-    slug: "reportes",
-    onMain: false,
-  },
-  {
-    id: "escuelas",
-    label: "Contacto por escuelas",
-    icon: "mail",
-    text: "Escribe al responsable de seguimiento de tu escuela profesional.",
-    slug: "contacto-por-escuelas",
-  },
+  // Sección «Reportes» oculta por ahora. Para mostrarla de nuevo, descomenta este bloque.
+  // {
+  //   id: "reportes",
+  //   label: "Reportes",
+  //   icon: "file",
+  //   text: "Reportes de egresados, bachilleres y titulados de la universidad.",
+  //   slug: "reportes",
+  //   onMain: false,
+  // },
+  // Sección «Contacto por escuelas» oculta por ahora. Para mostrarla de nuevo, descomenta este bloque
+  // y vuelve a poner <SchoolsHook /> en la página principal.
+  // {
+  //   id: "escuelas",
+  //   label: "Contacto por escuelas",
+  //   icon: "mail",
+  //   text: "Escribe al responsable de seguimiento de tu escuela profesional.",
+  //   slug: "contacto-por-escuelas",
+  // },
   {
     id: "encuestas",
     label: "Encuestas",
@@ -623,11 +626,6 @@ export const surveys = {
     {
       name: "Encuesta para empleadores",
       meta: "Para empresas que contratan egresados UNDC",
-      href: "#encuestas",
-    },
-    {
-      name: "[Nombre de la encuesta]",
-      meta: "[Dirigida a]",
       href: "#encuestas",
     },
   ],
