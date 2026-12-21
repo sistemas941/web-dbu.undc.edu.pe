@@ -86,7 +86,11 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-base">
-          <span>© {site.copyrightYear} Universidad Nacional de Cañete · Dirección de Bienestar Universitario</span>
+          <span>
+            © {site.copyrightYear} Universidad Nacional de Cañete
+            <br />
+            Dirección de Bienestar Universitario
+          </span>
           <span>Vicerrectorado Académico</span>
         </div>
       </div>

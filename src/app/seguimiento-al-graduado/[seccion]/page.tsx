@@ -27,8 +27,8 @@ export async function generateMetadata(props: PageProps<"/seguimiento-al-graduad
   const { seccion } = await props.params;
   const sec = getSection(seccion);
   if (!sec) return {};
-  const title = `${sec.label} · Seguimiento al Graduado`;
-  return { title, description: sec.text, openGraph: { title: `${title} · DBU UNDC`, description: sec.text } };
+  const title = `${sec.label} | Seguimiento al Graduado`;
+  return { title, description: sec.text, openGraph: { title: `${title} | DBU UNDC`, description: sec.text } };
 }
 
 /** Contenido completo de cada sección. */
@@ -88,9 +88,6 @@ async function SeccionView({ params }: { params: Promise<{ seccion: string }> })
             </li>
             <li aria-current="page">{sec.label}</li>
           </ol>
-          <span className="badge badge-outline url-pill">
-            dbu.undc.edu.pe{basePath}/{sec.slug}
-          </span>
         </nav>
       </div>
 

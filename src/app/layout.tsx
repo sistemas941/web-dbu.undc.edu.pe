@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} – UNDC`,
-    template: `%s · DBU UNDC`,
+    template: `%s | DBU UNDC`,
   },
   description: site.description,
   openGraph: {

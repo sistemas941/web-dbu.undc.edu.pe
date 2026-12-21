@@ -93,7 +93,7 @@ export const events: DbuEvent[] = [
     day: "21",
     month: "JUL 2025",
     title: "Charla sobre Necesidades Educativas Especiales",
-    place: "Auditorio del Edificio de Usos Múltiples · 3:00 p. m.",
+    place: "Auditorio del Edificio de Usos Múltiples\n3:00 p. m.",
   },
   {
     service: "servicios-medicos",
@@ -101,7 +101,7 @@ export const events: DbuEvent[] = [
     day: "17",
     month: "JUL 2025",
     title: "Capacitación en primeros auxilios",
-    place: "Auditorio del Edificio de Usos Múltiples · 9:00 a. m.",
+    place: "Auditorio del Edificio de Usos Múltiples\n9:00 a. m.",
   },
   {
     service: "comedor-universitario",
@@ -117,7 +117,7 @@ export const events: DbuEvent[] = [
     day: "4",
     month: "JUL 2025",
     title: "Teatro: «Una historia como la del Titanic»",
-    place: "Comedor Universitario · 12:00 p. m.",
+    place: "Comedor Universitario\n12:00 p. m.",
   },
   {
     service: "biblioteca",
@@ -125,7 +125,7 @@ export const events: DbuEvent[] = [
     day: "1–4",
     month: "JUL 2025",
     title: "Capacitación en bibliotecas virtuales",
-    place: "Google Meet · 3:00 – 4:00 p. m.",
+    place: "Google Meet\n3:00 – 4:00 p. m.",
   },
 ];
 

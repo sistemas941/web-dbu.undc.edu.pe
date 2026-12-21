@@ -79,7 +79,7 @@ export const services: Service[] = [
       },
       {
         "label": "Contacto",
-        "value": "seguimientoalgraduado@undc.edu.pe · WhatsApp 983 756 469",
+        "value": "seguimientoalgraduado@undc.edu.pe\nWhatsApp 983 756 469",
         "icon": [
           {
             "t": "path",
@@ -337,7 +337,7 @@ export const services: Service[] = [
     "help": {
       "title": "¿Tienes dudas?",
       "text": "Escríbenos y el equipo de Seguimiento al Graduado te responderá en el horario de atención.",
-      "contact": "seguimientoalgraduado@undc.edu.pe · WhatsApp 983 756 469",
+      "contact": "seguimientoalgraduado@undc.edu.pe\nWhatsApp 983 756 469",
       "contactIcon": [
         {
           "t": "path",
@@ -706,7 +706,7 @@ export const services: Service[] = [
     "info": [
       {
         "label": "Horario",
-        "value": "Lun–vie 8:00 a. m.–1:00 p. m. y 2:00–10:00 p. m. · Sáb 8:00 a. m.–5:00 p. m.",
+        "value": "Lun–vie 8:00 a. m.–1:00 p. m. y 2:00–10:00 p. m.\nSáb 8:00 a. m.–5:00 p. m.",
         "icon": [
           {
             "t": "circle",
@@ -746,7 +746,7 @@ export const services: Service[] = [
       },
       {
         "label": "Contacto",
-        "value": "967 836 050 · 966 451 653",
+        "value": "967 836 050\n966 451 653",
         "icon": [
           {
             "t": "path",
@@ -978,7 +978,7 @@ export const services: Service[] = [
     "help": {
       "title": "¿Tienes dudas?",
       "text": "Escríbenos y el equipo de Servicios Médicos te responderá en el horario de atención.",
-      "contact": "967 836 050 · 966 451 653",
+      "contact": "967 836 050\n966 451 653",
       "contactIcon": [
         {
           "t": "path",
@@ -1199,7 +1199,7 @@ export const services: Service[] = [
         "Fuera del horario de atención puedes llamar gratis a la Línea 113, opción 5, de salud mental del Ministerio de Salud, las 24 horas."
       ],
       "chips": [
-        "Línea 113 · opción 5",
+        "Línea 113 opción 5",
         "Gratuita",
         "24 horas"
       ],
@@ -1385,7 +1385,7 @@ export const services: Service[] = [
       },
       {
         "label": "Contacto",
-        "value": "WhatsApp 914 315 186 · 967 279 268",
+        "value": "WhatsApp 914 315 186\n967 279 268",
         "icon": [
           {
             "t": "path",
@@ -1562,7 +1562,7 @@ export const services: Service[] = [
     "help": {
       "title": "¿Tienes dudas?",
       "text": "Escríbenos y el equipo de Comedor Universitario te responderá en el horario de atención.",
-      "contact": "WhatsApp 914 315 186 · 967 279 268",
+      "contact": "WhatsApp 914 315 186\n967 279 268",
       "contactIcon": [
         {
           "t": "path",
@@ -1926,7 +1926,7 @@ export const services: Service[] = [
     "info": [
       {
         "label": "Horario",
-        "value": "Lun–vie 8:00 a. m.–1:00 p. m. y 2:00–10:00 p. m. · Sáb 8:00 a. m.–1:00 p. m. y 2:00–5:00 p. m.",
+        "value": "Lun–vie 8:00 a. m.–1:00 p. m. y 2:00–10:00 p. m.\nSáb 8:00 a. m.–1:00 p. m. y 2:00–5:00 p. m.",
         "icon": [
           {
             "t": "circle",
@@ -2301,7 +2301,7 @@ export const services: Service[] = [
       },
       {
         "label": "Contacto",
-        "value": "942 442 841 · 902 240 168 · 906 612 859",
+        "value": "942 442 841\n902 240 168\n906 612 859",
         "icon": [
           {
             "t": "path",
@@ -2527,7 +2527,7 @@ export const services: Service[] = [
     "help": {
       "title": "¿Tienes dudas?",
       "text": "Escríbenos y el equipo de Servicios Culturales te responderá en el horario de atención.",
-      "contact": "942 442 841 · 902 240 168 · 906 612 859",
+      "contact": "942 442 841\n902 240 168\n906 612 859",
       "contactIcon": [
         {
           "t": "path",

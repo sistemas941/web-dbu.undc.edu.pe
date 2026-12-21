@@ -492,6 +492,7 @@ button:focus-visible {
 
 .dropdown-panel a:not([style]):hover {
   background: var(--ground);
+  color: var(--ink);
 }
 
 .dropdown-panel .dot {
@@ -1036,6 +1037,10 @@ button:focus-visible {
   color: var(--ink-soft);
 }
 
+.event-place span {
+  white-space: pre-line;
+}
+
 .empty-note {
   font-size: 16px;
   color: var(--ink-soft);
@@ -1180,14 +1185,6 @@ button:focus-visible {
   font-weight: 500;
 }
 
-.url-pill {
-  color: var(--ink-soft);
-  /* Las direcciones largas (subpáginas) se parten en vez de desbordar en celular */
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 .svc-hero {
   display: flex;
   flex-wrap: wrap;
@@ -1289,6 +1286,7 @@ button:focus-visible {
   line-height: 1.5;
   font-weight: 500;
   overflow-wrap: anywhere;
+  white-space: pre-line; /* los \n de los datos son saltos de línea */
 }
 
 .subnav {
@@ -1609,6 +1607,10 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.help .help-contact span {
+  white-space: pre-line;
+}
+
 .help .btn {
   background: #fff;
   color: var(--ink);
@@ -1888,6 +1890,49 @@ button:focus-visible {
   flex: 1 1 340px;
 }
 
+.gr-thumb {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.gr-thumb img {
+  object-fit: cover;
+}
+
+.gr-jobs-cover {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.gr-jobs-cover-sm {
+  aspect-ratio: 3 / 2;
+}
+
+.gr-jobs-cover img {
+  object-fit: cover;
+  object-position: 92% center;
+}
+
+.gr-jobs-side {
+  flex: 1 1 340px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gr-jobs-side .gr-jobs-cas {
+  flex: 0 0 auto;
+}
+
 .gr-jobs h3 {
   font-size: 24px;
   font-weight: 700;
@@ -1945,6 +1990,7 @@ button:focus-visible {
 .gr-list-meta {
   font-size: 13px;
   color: var(--ink-soft);
+  white-space: pre-line;
 }
 
 .gr-pill-link {
@@ -2026,43 +2072,594 @@ button:focus-visible {
   letter-spacing: -0.02em;
 }
 
-.gr-feature-body p,
-.gr-event p {
+.gr-feature-body p {
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
-.gr-event-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 24px;
+/* Fotos reales del evento destacado (gancho de la página principal) */
+.gr-feature-img {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
 }
 
-.gr-event {
-  flex: 1 1 320px;
+.gr-feature-img img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gr-feature-img-main {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.gr-feature-img-main.is-solo {
+  aspect-ratio: 4 / 3;
+}
+
+/* Otros eventos bajo el destacado */
+.gr-ev-minis {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gr-ev-mini,
+.gr-ev-mini:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gr-ev-mini {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px 10px 10px;
+}
+
+.gr-ev-mini-img {
+  position: relative;
+  flex: 0 0 auto;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 14px;
   overflow: hidden;
+  background: var(--tint);
+}
+
+.gr-ev-mini-img img {
+  object-fit: cover;
+}
+
+.gr-ev-mini > div:nth-child(2) {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-.gr-event-body {
-  padding: 24px 28px 28px;
+.gr-ev-mini h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Subpágina de eventos: un artículo por evento, agrupados por año */
+.gr-ev-year {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gr-ev-year + .gr-ev-year {
+  margin-top: 48px;
+}
+
+.gr-ev-year-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.gr-ev-year-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line, rgba(23, 33, 52, 0.12));
+}
+
+.gr-ev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.gr-ev-item {
+  display: flex;
+}
+
+/* Tarjeta: imagen principal, fecha, título y resumen. Abre la ventana de detalle. */
+.gr-ev-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  scroll-margin-top: 24px;
+}
+
+.gr-ev-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.gr-ev-card-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.gr-ev-card-img img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* El flyer se ve completo dentro del recuadro */
+.gr-ev-card-img.is-flyer img {
+  object-fit: contain;
+}
+
+.gr-ev-card-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 20px 20px 22px;
 }
 
-.gr-event h3 {
-  font-size: 20px;
+.gr-ev-card-title {
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
-.gr-event-link {
+.gr-ev-card-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.gr-ev-card .text-link {
+  margin-top: auto;
   padding-top: 4px;
+  align-self: flex-start;
+}
+
+/* Ventana de detalle del evento */
+html:has(.gr-ev-modal[open]) {
+  overflow: hidden;
+}
+
+.gr-ev-modal {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 80px -12px rgba(10, 14, 24, 0.45);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Abrir y cerrar con transición (el cierre también se anima donde el navegador lo permite) */
+.gr-ev-modal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+
+.gr-ev-modal[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .gr-ev-modal[open] {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+}
+
+.gr-ev-modal::backdrop {
+  background: rgba(10, 14, 24, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+
+.gr-ev-modal[open]::backdrop {
+  background: rgba(10, 14, 24, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  .gr-ev-modal[open]::backdrop {
+    background: rgba(10, 14, 24, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* Contenido de la ventana: la portada se asienta, las fotos y el texto entran escalonados */
+.gr-ev-modal[open] .gr-ev-cover img {
+  animation: ev-cover-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.gr-ev-modal[open] .gr-ev-thumbs li {
+  animation: ev-pop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(180ms + var(--i, 0) * 45ms);
+}
+
+.gr-ev-modal[open] .gr-ev-body > * {
+  animation: ev-rise-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.gr-ev-modal[open] .gr-ev-body > :nth-child(1) { animation-delay: 120ms; }
+.gr-ev-modal[open] .gr-ev-body > :nth-child(2) { animation-delay: 180ms; }
+.gr-ev-modal[open] .gr-ev-body > :nth-child(3) { animation-delay: 240ms; }
+.gr-ev-modal[open] .gr-ev-body > :nth-child(4) { animation-delay: 300ms; }
+.gr-ev-modal[open] .gr-ev-body > :nth-child(5) { animation-delay: 360ms; }
+.gr-ev-modal[open] .gr-ev-body > :nth-child(n + 6) { animation-delay: 420ms; }
+
+.gr-ev-modal[open] .gr-ev-modal-close {
+  animation: ev-close-in 0.5s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes ev-cover-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ev-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes ev-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ev-close-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+.gr-ev-modal-close {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
+}
+
+@media (hover: hover) {
+  .gr-ev-modal-close:hover {
+    background: #fff;
+    transform: rotate(90deg);
+  }
+}
+
+/* Escritorio: ventana más grande y con más aire */
+@media (min-width: 1041px) {
+  .gr-ev-modal {
+    width: min(1360px, calc(100vw - 64px));
+    max-height: calc(100dvh - 40px);
+    border-radius: 32px;
+  }
+
+  .gr-ev-modal .gr-ev {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .gr-ev-modal .gr-ev-media {
+    gap: 10px;
+  }
+
+  .gr-ev-modal .gr-ev-cover {
+    border-radius: 22px;
+  }
+
+  .gr-ev-modal .gr-ev-thumbs {
+    gap: 10px;
+  }
+
+  .gr-ev-modal .gr-ev-body {
+    padding: 48px 56px 48px 36px;
+    gap: 18px;
+  }
+
+  .gr-ev-modal .gr-ev-body h2 {
+    font-size: 34px;
+  }
+
+  .gr-ev-modal .gr-ev-body p {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .gr-ev-modal-close {
+    width: 48px;
+    height: 48px;
+    margin: 18px 18px -66px 0;
+  }
+}
+
+.gr-ev-modal-inner {
+  position: relative;
+}
+
+.gr-ev-modal-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px -56px 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(10, 14, 24, 0.18);
+  cursor: pointer;
+}
+
+.gr-ev-modal-close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gr-ev {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px;
+}
+
+.gr-ev-media {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-ev-cover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint);
+  cursor: zoom-in;
+  aspect-ratio: 3 / 2;
+}
+
+.gr-ev-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* El flyer se ve completo, sin recortes */
+.gr-ev-cover.is-flyer {
+  aspect-ratio: auto;
+}
+
+.gr-ev-cover.is-flyer img {
+  height: auto;
+  object-fit: contain;
+}
+
+.gr-ev-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gr-ev-thumbs button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tint);
+  cursor: zoom-in;
+}
+
+.gr-ev-thumbs img {
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gr-ev-cover:focus-visible,
+.gr-ev-thumbs button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gr-ev-body {
+  padding: 28px 32px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gr-ev-body h2,
+.gr-ev-body p {
+  margin: 0;
+}
+
+.gr-ev-body h2 {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.gr-ev-body p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Visor de fotos a pantalla completa */
+.gr-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+
+.gr-lightbox::backdrop {
+  background: rgba(10, 14, 24, 0.92);
+}
+
+.gr-lightbox[open] {
+  animation: lb-in 0.25s ease-out;
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.gr-lb-stage {
+  position: absolute;
+  inset: 64px 72px;
+}
+
+.gr-lb-stage img {
+  object-fit: contain;
+  animation: lb-in 0.3s ease-out;
+}
+
+.gr-lb-count {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.gr-lb-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gr-lb-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.gr-lb-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.gr-lb-close {
+  top: 10px;
+  right: 12px;
+}
+
+.gr-lb-prev,
+.gr-lb-next {
+  top: 50%;
+  margin-top: -24px;
+}
+
+.gr-lb-prev {
+  left: 12px;
+}
+
+.gr-lb-prev svg {
+  transform: rotate(180deg);
+}
+
+.gr-lb-next {
+  right: 12px;
 }
 
 /* Talleres y cursos */
@@ -2082,6 +2679,49 @@ button:focus-visible {
 .gr-slot-flyer {
   aspect-ratio: 4 / 5;
   border-radius: 18px;
+}
+
+.gr-flyer {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.gr-flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gr-workshop-full {
+  flex: 1 1 340px;
+  max-width: calc((100% - 48px) / 3);
+}
+
+.gr-workshop-when {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.gr-workshop-when svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+@media (max-width: 1040px) {
+  .gr-workshop-full {
+    max-width: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .gr-workshop-full {
+    max-width: 100%;
+  }
 }
 
 .gr-workshop-body {
@@ -2399,6 +3039,339 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* Ganchos de la página principal: adelanto + botón hacia la subpágina */
+.gr-hook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.gr-hook-intro {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gr-hook-intro .lead {
+  margin-bottom: 8px;
+}
+
+.gr-hook-list {
+  flex: 1 1 420px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gr-hook-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.gr-hook-item:hover {
+  color: var(--ink);
+}
+
+.gr-hook-item .gr-list-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Tarjetas que son enlaces: heredan el color del texto */
+.gr-feature-link,
+.gr-feature-link:hover,
+a.gr-workshop,
+a.gr-workshop:hover,
+a.gr-ws-card,
+a.gr-ws-card:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gr-feature-link .text-link {
+  align-self: flex-start;
+}
+
+/* Última tarjeta de talleres: invitación a ver todos */
+.gr-more-tile {
+  flex: 1 1 260px;
+  min-height: 280px;
+  border-radius: var(--radius-lg);
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.gr-more-tile:hover {
+  color: var(--on-brand);
+}
+
+.gr-more-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gr-more-text {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.gr-more-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gr-more-cta svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+/* Contacto por escuelas: cada escuela lleva a su tarjeta en la subpágina */
+.gr-hook-card {
+  padding: 48px;
+}
+
+.gr-school-chips {
+  flex: 1 1 460px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gr-school-chip {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+.gr-school-chip:hover {
+  color: var(--ink);
+}
+
+.gr-school-chip .gr-icon-sm {
+  background: #fff;
+}
+
+.gr-chip-arrow {
+  margin-left: auto;
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .gr-hook-item:hover,
+  .gr-more-tile:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .gr-hook-item:hover .gr-round-arrow {
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .gr-more-tile:hover .gr-more-cta svg,
+  .gr-school-chip:hover .gr-chip-arrow {
+    transform: translateX(4px);
+  }
+
+  .gr-school-chip:hover {
+    background: #fff;
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+}
+
+/* Tarjeta de escuela a la que se llega desde el gancho: se resalta un momento */
+.gr-school {
+  scroll-margin-top: 24px;
+}
+
+.gr-school:target {
+  animation: school-target 2.4s var(--ease-out);
+}
+
+@keyframes school-target {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow);
+  }
+  100% {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Eventos: efectos al pasar el cursor y versión adaptable */
+@media (hover: hover) {
+  .gr-feature-link:hover .gr-feature-img img,
+  .gr-ev-cover:hover img,
+  .gr-ev-thumbs button:hover img,
+  .gr-ev-mini:hover .gr-ev-mini-img img {
+    transform: scale(1.05);
+  }
+
+  .gr-ev-cover.is-flyer:hover img {
+    transform: scale(1.02);
+  }
+
+  .gr-ev-mini:hover .gr-chip-arrow,
+  .gr-ev-card:hover .text-link svg {
+    transform: translateX(4px);
+  }
+
+  .gr-ev-card:hover .gr-ev-card-img img {
+    transform: scale(1.05);
+  }
+
+  .gr-ev-card:hover .gr-ev-card-img.is-flyer img {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 1040px) {
+  .gr-ev {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-ev-body {
+    padding: 20px 20px 24px;
+  }
+
+  .gr-ev-cover.is-flyer {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .gr-ev-body h2 {
+    font-size: 22px;
+  }
+
+  .gr-ev-modal {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .gr-ev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-ev-body {
+    padding: 16px 12px 20px;
+  }
+
+  .gr-ev-minis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-ev-mini-img {
+    width: 72px;
+  }
+
+  .gr-ev-thumbs {
+    gap: 6px;
+  }
+
+  .gr-ev-thumbs button {
+    border-radius: 10px;
+  }
+
+  .gr-lb-stage {
+    inset: 64px 0 80px;
+  }
+
+  .gr-lb-prev,
+  .gr-lb-next {
+    top: auto;
+    bottom: 16px;
+    margin-top: 0;
+  }
+
+  .gr-lb-prev {
+    left: calc(50% - 64px);
+  }
+
+  .gr-lb-next {
+    right: calc(50% - 64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-feature-img img,
+  .gr-ev-cover img,
+  .gr-ev-thumbs img,
+  .gr-ev-mini-img img {
+    transition: none;
+    transform: none !important;
+  }
+
+  .gr-ev-card-img img {
+    transition: none;
+    transform: none !important;
+  }
+
+  .gr-lightbox[open],
+  .gr-lb-stage img,
+  .gr-ev-modal[open] .gr-ev-cover img,
+  .gr-ev-modal[open] .gr-ev-thumbs li,
+  .gr-ev-modal[open] .gr-ev-body > *,
+  .gr-ev-modal[open] .gr-ev-modal-close {
+    animation: none;
+  }
+
+  .gr-ev-modal,
+  .gr-ev-modal::backdrop,
+  .gr-ev-modal-close {
+    transition: none;
+  }
+
+  .gr-ev-modal-close:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 1040px) {
   /* Menú de secciones deslizable en una sola fila */
   .gr-subnav {
@@ -2582,6 +3555,66 @@ button:focus-visible {
 
   .gr-school {
     padding: 22px;
+  }
+
+  .gr-hook {
+    gap: 24px;
+  }
+
+  .gr-hook-card.pad-sm {
+    padding: 24px 20px !important;
+  }
+
+  .gr-hook-intro .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gr-hook-item {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .gr-hook-item .gr-round-arrow {
+    display: none;
+  }
+
+  .gr-school-chips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  /* Talleres en el gancho: fila deslizable en vez de tarjetas apiladas */
+  .gr-hook-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px;
+    margin: 0 calc(-1 * clamp(20px, 4vw, 48px));
+    padding: 4px clamp(20px, 4vw, 48px) 24px;
+    scroll-padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  .gr-hook-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gr-hook-row > * {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .gr-hook-row .gr-workshop-body {
+    padding: 14px 8px 8px;
+  }
+
+  .gr-hook-row .gr-workshop h3 {
+    font-size: 16px;
+  }
+
+  .gr-more-tile {
+    min-height: 0;
   }
 }
 
@@ -3026,8 +4059,22 @@ button:focus-visible {
   }
 
   .gr-partner,
-  .gr-logo img {
+  .gr-logo img,
+  .gr-hook-item,
+  .gr-more-tile,
+  .gr-school-chip {
     transition: none;
+  }
+
+  .gr-hook-item:hover,
+  .gr-more-tile:hover,
+  .gr-school-chip:hover {
+    transform: none;
+  }
+
+  .gr-school:target {
+    animation: none;
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow);
   }
 
   ::view-transition-old(*),
@@ -3037,4 +4084,181 @@ button:focus-visible {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* Talleres y cursos: tarjeta mínima (título, fechas, horario) que abre su ventana de detalle */
+.gr-ws-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  scroll-margin-top: 24px;
+}
+
+.gr-ws-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.gr-ws-card-img {
+  display: block;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--tint);
+}
+
+.gr-ws-card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gr-ws-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 18px 18px;
+}
+
+.gr-ws-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.gr-ws-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.gr-ws-card-meta > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gr-ws-card-meta svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.gr-ws-card .text-link {
+  margin-top: auto;
+  padding-top: 6px;
+  align-self: flex-start;
+}
+
+.gr-ws-card .text-link svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .gr-ws-card:hover .gr-ws-card-img img {
+    transform: scale(1.05);
+  }
+
+  .gr-ws-card:hover .text-link svg {
+    transform: translateX(5px);
+  }
+}
+
+/* Ventana de detalle del taller: flyer a la izquierda, datos a la derecha */
+.gr-ws-modal .gr-ev-cover {
+  cursor: zoom-in;
+}
+
+.gr-ws-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.gr-ws-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+
+.gr-ws-facts svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.gr-ws-facts span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.gr-ws-facts b {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 1041px) {
+  .gr-ev-modal.gr-ws-modal {
+    width: min(1060px, calc(100vw - 64px));
+  }
+
+  .gr-ev-modal.gr-ws-modal .gr-ev {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .gr-ev-modal.gr-ws-modal .gr-ev-media {
+    position: sticky;
+    top: 12px;
+  }
+
+  .gr-ev-modal.gr-ws-modal .gr-ev-body {
+    padding: 56px 48px 40px 32px;
+  }
+
+  .gr-ev-modal.gr-ws-modal .gr-ev-body h2 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-ws-card-img img,
+  .gr-ws-card .text-link svg {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.gr-workshop-grid > .gr-ws-card {
+  flex: 1 1 260px;
+}
+
+.gr-ws-modal .gr-ev-cover img {
+  display: block;
 }

@@ -39,7 +39,6 @@ export async function ServiceView({ params }: { params: Promise<{ servicio: stri
             </li>
             <li aria-current="page">{s.name}</li>
           </ol>
-          <span className="badge badge-outline url-pill">dbu.undc.edu.pe/{s.slug}</span>
         </nav>
       </div>
 

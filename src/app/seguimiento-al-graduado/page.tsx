@@ -4,27 +4,32 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { PageShell } from "@/components/PageShell";
 import { Icon } from "@/components/Icon";
-import { Button, Dots, reveal, revealStagger, SectionHead } from "@/components/ui";
+import {
+  Button,
+  Dots,
+  reveal,
+  revealStagger,
+  SectionHead,
+} from "@/components/ui";
 import { services } from "@/data/services";
 import { basePath, hero, sections } from "@/data/graduado";
 import {
   AlumniBlock,
-  EventsBlock,
+  EventsHook,
   graduado as s,
-  JobsBlock,
+  JobsHook,
   PartnersBlock,
-  ReportsSurveysBlock,
-  SchoolsBlock,
-  WorkshopsBlock,
+  SchoolsHook,
+  WorkshopsHook,
 } from "./sections";
 
-// Página propia de la Unidad de Seguimiento al Graduado (diseño «Seguimiento al Graduado · Escritorio»).
+// Página propia de la Unidad de Seguimiento al Graduado (diseño «Seguimiento al Graduado, Escritorio»).
 // Al ser una ruta estática, tiene prioridad sobre /[servicio] para este slug.
 export const metadata: Metadata = {
   title: "Unidad de Seguimiento al Graduado",
   description: hero.intro,
   openGraph: {
-    title: "Unidad de Seguimiento al Graduado · DBU UNDC",
+    title: "Unidad de Seguimiento al Graduado | DBU UNDC",
     description: hero.intro,
     images: [s.heroImage.src],
   },
@@ -48,7 +53,6 @@ export default function SeguimientoGraduadoPage() {
             </li>
             <li aria-current="page">Unidad de Seguimiento al Graduado</li>
           </ol>
-          <span className="badge badge-outline url-pill">dbu.undc.edu.pe/{s.slug}</span>
         </nav>
       </div>
 
@@ -56,9 +60,21 @@ export default function SeguimientoGraduadoPage() {
       <div className="container">
         <div className="svc-hero">
           <div className="svc-hero-art">
-            <Dots tone={theme.dots} className="svc-dots-a" style={{ top: 28, left: 28, width: 140, height: 196 }} />
-            <Dots tone={theme.dots} className="svc-dots-b" style={{ bottom: 28, right: 28, width: 196, height: 112 }} />
-            <ViewTransition name={`logo-${s.slug}`} share="morph" default="none">
+            <Dots
+              tone={theme.dots}
+              className="svc-dots-a"
+              style={{ top: 28, left: 28, width: 140, height: 196 }}
+            />
+            <Dots
+              tone={theme.dots}
+              className="svc-dots-b"
+              style={{ bottom: 28, right: 28, width: 196, height: 112 }}
+            />
+            <ViewTransition
+              name={`logo-${s.slug}`}
+              share="morph"
+              default="none"
+            >
               <Image
                 src={s.heroImage.src}
                 alt={s.heroAlt}
@@ -103,10 +119,16 @@ export default function SeguimientoGraduadoPage() {
       <div className="container">
         <nav className="card gr-subnav" aria-label="Secciones de la unidad">
           {sections.map((sec) => (
-            <a key={sec.id} href={`#${sec.id}`} className="gr-subnav-link">
+            <Link
+              key={sec.id}
+              href={
+                sec.onMain === false ? `${basePath}/${sec.slug}` : `#${sec.id}`
+              }
+              className="gr-subnav-link"
+            >
               <Icon name={sec.icon} color={theme.accent} />
               {sec.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
@@ -123,7 +145,11 @@ export default function SeguimientoGraduadoPage() {
           />
           <div className="gr-offer-grid" {...revealStagger}>
             {sections.map((sec) => (
-              <Link key={sec.id} href={`${basePath}/${sec.slug}`} className="card lift gr-offer">
+              <Link
+                key={sec.id}
+                href={`${basePath}/${sec.slug}`}
+                className="card lift gr-offer"
+              >
                 <div className="gr-offer-top">
                   <span className="gr-icon-lg">
                     <Icon name={sec.icon} size={28} color={theme.accent} />
@@ -141,19 +167,17 @@ export default function SeguimientoGraduadoPage() {
       </section>
 
       <div className="gap-112" />
-      <JobsBlock more />
+      <JobsHook />
       <div className="gap-112" />
-      <EventsBlock more />
+      <EventsHook />
       <div className="gap-112" />
-      <WorkshopsBlock more />
+      <WorkshopsHook />
       <div className="gap-112" />
       <AlumniBlock />
       <div className="gap-112" />
       <PartnersBlock />
       <div className="gap-112" />
-      <ReportsSurveysBlock more />
-      <div className="gap-112" />
-      <SchoolsBlock more />
+      <SchoolsHook />
       <div className="gap-96" />
 
       {/* Otros servicios */}
@@ -163,7 +187,11 @@ export default function SeguimientoGraduadoPage() {
           <div className="chip-row">
             {others.map((o) => (
               <Link key={o.slug} href={`/${o.slug}`} className="other-chip">
-                <span className="dot" style={{ background: o.theme.brand }} aria-hidden="true" />
+                <span
+                  className="dot"
+                  style={{ background: o.theme.brand }}
+                  aria-hidden="true"
+                />
                 {o.name}
               </Link>
             ))}

@@ -17,7 +17,7 @@ export async function generateMetadata(props: PageProps<"/[servicio]">): Promise
   return {
     title: s.name,
     description: s.intro,
-    openGraph: { title: `${s.name} · DBU UNDC`, description: s.intro, images: [s.heroImage.src] },
+    openGraph: { title: `${s.name} | DBU UNDC`, description: s.intro, images: [s.heroImage.src] },
   };
 }
 
