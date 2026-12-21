@@ -254,7 +254,9 @@ export const services: Service[] = [
           "tag": "Encuesta",
           "date": "Permanente",
           "title": "Encuesta para empleadores",
-          "text": "Las empresas que contratan a nuestros egresados nos ayudan a mejorar la formación."
+          "text": "Las empresas que contratan a nuestros egresados nos ayudan a mejorar la formación.",
+          "href": "https://forms.gle/3X9wREJ3g8d2aa2s8",
+          "linkLabel": "Llenar encuesta"
         }
       ]
     },

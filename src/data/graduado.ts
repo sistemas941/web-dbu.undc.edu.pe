@@ -626,7 +626,7 @@ export const surveys = {
     {
       name: "Encuesta para empleadores",
       meta: "Para empresas que contratan egresados UNDC",
-      href: "#encuestas",
+      href: "https://forms.gle/3X9wREJ3g8d2aa2s8",
     },
   ],
 };
