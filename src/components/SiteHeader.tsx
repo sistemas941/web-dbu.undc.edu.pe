@@ -109,8 +109,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
                     {servicesOpen && (
                       <div className="dropdown-panel" id="menu-servicios">
                         {services.map((s) => (
-                          <Link key={s.slug} href={`/${s.slug}`} onClick={closeAll}>
-                            <span className="dot" style={{ background: s.theme.brand }} aria-hidden="true" />
+                          <Link key={s.slug} href={`/${s.slug}`} onClick={closeAll} style={{ "--svc": s.theme.brand } as React.CSSProperties}>
                             {s.name}
                           </Link>
                         ))}
@@ -166,8 +165,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
                 {item.key === "servicios" && (
                   <div className="mobile-services">
                     {services.map((s) => (
-                      <Link key={s.slug} href={`/${s.slug}`} onClick={closeAll}>
-                        <span className="dot" style={{ background: s.theme.brand }} aria-hidden="true" />
+                      <Link key={s.slug} href={`/${s.slug}`} onClick={closeAll} style={{ "--svc": s.theme.brand } as React.CSSProperties}>
                         {s.name}
                       </Link>
                     ))}

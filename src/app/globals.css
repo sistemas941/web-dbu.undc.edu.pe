@@ -483,7 +483,14 @@ button:focus-visible {
   text-decoration: none;
 }
 
-.dropdown-panel a:hover {
+.dropdown-panel a:hover,
+.dropdown-panel a:focus-visible {
+  background: var(--svc, var(--ground));
+  color: #fff;
+  font-weight: 700;
+}
+
+.dropdown-panel a:not([style]):hover {
   background: var(--ground);
 }
 
